@@ -12,7 +12,12 @@ class StringCalculator
       nums = numbers.split("\n", 2)
       custom_delimiter = nums[0][2..]
       numbers = nums[1]
-      delimiters << custom_delimiter
+      if custom_delimiter.start_with?("[")
+        custom_delimiter = custom_delimiter.scan(/\[(.*?)\]/).flatten
+        delimiters.concat(custom_delimiter)
+      else
+        delimiters << custom_delimiter
+      end
     end
     nums = numbers.split(Regexp.union(delimiters)).map(&:to_i).reject { |n| n > 1000 }
 

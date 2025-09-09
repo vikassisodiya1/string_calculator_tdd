@@ -34,5 +34,12 @@ RSpec.describe StringCalculator do
     it "shows all negative numbers in exception" do
       expect { StringCalculator.add("1,-2,-3,4") }.to raise_error("negative numbers not allowed: -2,-3")
     end
+
+    it "returns how many times add has been called" do
+      StringCalculator.reset_count!
+      StringCalculator.add("1,2")
+      StringCalculator.add("3")
+      expect(StringCalculator.get_called_count).to eq(2)
+    end
   end
 end

@@ -5,13 +5,16 @@ class StringCalculator
     delimiters = [",", "\n"]
 
     if numbers.start_with?("//")
-      parts = numbers.split("\n", 2)
-      custom_delimiter = parts[0][2..]
-      numbers = parts[1]
+      nums = numbers.split("\n", 2)
+      custom_delimiter = nums[0][2..]
+      numbers = nums[1]
       delimiters << custom_delimiter
     end
+    nums = numbers.split(Regexp.union(delimiters)).map(&:to_i)
 
-    parts = numbers.split(Regexp.union(delimiters)).map(&:to_i)
-    parts.sum
+		negatives = nums.select { |n| n < 0 }
+		raise "negative numbers not allowed: #{negatives.join(',')}" if negatives.any?
+
+    nums.sum
   end
 end

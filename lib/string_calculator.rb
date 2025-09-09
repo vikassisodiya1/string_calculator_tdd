@@ -14,7 +14,7 @@ class StringCalculator
       numbers = nums[1]
       delimiters << custom_delimiter
     end
-    nums = numbers.split(Regexp.union(delimiters)).map(&:to_i)
+    nums = numbers.split(Regexp.union(delimiters)).map(&:to_i).reject { |n| n > 1000 }
 
 		negatives = nums.select { |n| n < 0 }
 		raise "negative numbers not allowed: #{negatives.join(',')}" if negatives.any?
